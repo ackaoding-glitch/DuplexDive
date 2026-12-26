@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duplexdive"
+version = "0.1.0"
+description = "DuplexDive: Native Full-Duplex Voice & Screen Computer-Use Agent for Linux (Open-source Skydive alternative for Linux workstations)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "DuplexDive Contributors" }]
+keywords = [
+  "skydive",
+  "computer-use",
+  "full-duplex",
+  "voice-agent",
+  "linux",
+  "x11",
+  "at-spi2",
+  "desktop-agent",
+  "opus",
+]
+classifiers = [
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Desktop Environment",
+]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn>=0.29.0",
+  "websockets>=13.0",
+  "httpx>=0.27.0",
+  "pillow>=10.0.0",
+  "mss>=9.0.0",
+  "python-xlib>=0.33",
+  "numpy>=1.24.0",
+  "opuslib>=3.0.1",
+  "pydantic>=2.5.0",
+]
+
+[project.optional-dependencies]
+audio = ["sounddevice>=0.4.6"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+duplexdive-server = "duplexdive.server:main"
+duplexdive-client = "duplexdive.client:main"
+duplexdive-voice = "duplexdive.voice:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
